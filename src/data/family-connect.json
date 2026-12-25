@@ -1,0 +1,662 @@
+﻿{
+  "schemaVersion": 2,
+  "asOfDate": "2026-12-17",
+  "currentUserId": 7,
+  "members": [
+    {
+      "id": 1,
+      "name": "Raghav Rao",
+      "gender": "Male",
+      "dateOfBirth": "1945-03-12",
+      "email": "raghav.rao@example.test",
+      "phone": "+91-9000000001",
+      "address": "12 Heritage Road, Hyderabad",
+      "initials": "RR",
+      "bio": "Family patriarch and grandfather.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Retired teacher",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 2,
+      "name": "Kamala Rao",
+      "gender": "Female",
+      "dateOfBirth": "1948-08-21",
+      "email": "kamala.rao@example.test",
+      "phone": "+91-9000000002",
+      "address": "12 Heritage Road, Hyderabad",
+      "initials": "KR",
+      "bio": "Family matriarch and grandmother.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Homemaker",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 3,
+      "name": "Ananya Iyer",
+      "gender": "Female",
+      "dateOfBirth": "1972-05-16",
+      "email": "ananya.iyer@example.test",
+      "phone": "+91-9000000003",
+      "address": "8 Lake View Road, Chennai",
+      "initials": "AI",
+      "bio": "Daughter of Raghav and Kamala. Married into the Iyer family.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "School principal",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 4,
+      "name": "Vikram Iyer",
+      "gender": "Male",
+      "dateOfBirth": "1969-11-03",
+      "email": "vikram.iyer@example.test",
+      "phone": "+91-9000000004",
+      "address": "8 Lake View Road, Chennai",
+      "initials": "VI",
+      "bio": "Ananya's husband. Deceased; remains part of the family history.",
+      "status": "Deceased",
+      "deathDate": "2021-06-14",
+      "privacy": "Family",
+      "occupation": "Architect",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 5,
+      "name": "Arjun Iyer",
+      "gender": "Male",
+      "dateOfBirth": "1997-02-10",
+      "email": "arjun.iyer@example.test",
+      "phone": "+91-9000000005",
+      "address": "8 Lake View Road, Chennai",
+      "initials": "AI",
+      "bio": "Elder son of Ananya and Vikram.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Software engineer",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 6,
+      "name": "Karthik Iyer",
+      "gender": "Male",
+      "dateOfBirth": "2001-09-25",
+      "email": "karthik.iyer@example.test",
+      "phone": "+91-9000000006",
+      "address": "8 Lake View Road, Chennai",
+      "initials": "KI",
+      "bio": "Younger son of Ananya and Vikram.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "University student",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 7,
+      "name": "Dev Rao",
+      "gender": "Male",
+      "dateOfBirth": "1975-04-08",
+      "email": "dev.rao@example.test",
+      "phone": "+91-9000000007",
+      "address": "24 Green Park, Hyderabad",
+      "initials": "DR",
+      "bio": "First son of Raghav and Kamala. Default mock current user.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Project manager",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 8,
+      "name": "Priya Nair",
+      "gender": "Female",
+      "dateOfBirth": "1977-07-19",
+      "email": "priya.nair@example.test",
+      "phone": "+91-9000000008",
+      "address": "24 Green Park, Hyderabad",
+      "initials": "PN",
+      "bio": "Dev's wife. Also belongs to the Nair birth family tree.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Doctor",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 9,
+      "name": "Aarav Rao",
+      "gender": "Male",
+      "dateOfBirth": "2003-12-02",
+      "email": "aarav.rao@example.test",
+      "phone": "+91-9000000009",
+      "address": "24 Green Park, Hyderabad",
+      "initials": "AR",
+      "bio": "Son of Dev and Priya.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Graduate student",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 10,
+      "name": "Diya Rao",
+      "gender": "Female",
+      "dateOfBirth": "2007-06-11",
+      "email": "diya.rao@example.test",
+      "phone": "+91-9000000010",
+      "address": "24 Green Park, Hyderabad",
+      "initials": "DR",
+      "bio": "Daughter of Dev and Priya.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Student",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 11,
+      "name": "Sanjay Rao",
+      "gender": "Male",
+      "dateOfBirth": "1979-10-30",
+      "email": "sanjay.rao@example.test",
+      "phone": "+91-9000000011",
+      "address": "16 Sunrise Avenue, Hyderabad",
+      "initials": "SR",
+      "bio": "Second son of Raghav and Kamala. Has a previous and a current marriage.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Business owner",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 12,
+      "name": "Neha Sharma",
+      "gender": "Female",
+      "dateOfBirth": "1981-01-14",
+      "email": "neha.sharma@example.test",
+      "phone": "+91-9000000012",
+      "address": "5 Rose Street, Pune",
+      "initials": "NS",
+      "bio": "Sanjay's former wife. Retained in the family tree as a historical relationship.",
+      "status": "Divorced",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Accountant",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 13,
+      "name": "Rohan Rao",
+      "gender": "Male",
+      "dateOfBirth": "2005-03-17",
+      "email": "rohan.rao@example.test",
+      "phone": "+91-9000000013",
+      "address": "16 Sunrise Avenue, Hyderabad",
+      "initials": "RR",
+      "bio": "Son of Sanjay and Neha.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Student",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 14,
+      "name": "Meera Rao",
+      "gender": "Female",
+      "dateOfBirth": "1984-04-27",
+      "email": "meera.rao@example.test",
+      "phone": "+91-9000000014",
+      "address": "16 Sunrise Avenue, Hyderabad",
+      "initials": "MR",
+      "bio": "Sanjay's current wife.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Designer",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 15,
+      "name": "Tara Rao",
+      "gender": "Female",
+      "dateOfBirth": "2015-08-09",
+      "email": "tara.rao@example.test",
+      "phone": "+91-9000000015",
+      "address": "16 Sunrise Avenue, Hyderabad",
+      "initials": "TR",
+      "bio": "Daughter of Sanjay and Meera.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Student",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 16,
+      "name": "Madhav Nair",
+      "gender": "Male",
+      "dateOfBirth": "1950-02-06",
+      "email": "madhav.nair@example.test",
+      "phone": "+91-9000000016",
+      "address": "42 Coconut Grove, Kochi",
+      "initials": "MN",
+      "bio": "Priya's father and head of the Nair birth family.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Retired bank manager",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 17,
+      "name": "Lakshmi Nair",
+      "gender": "Female",
+      "dateOfBirth": "1953-09-13",
+      "email": "lakshmi.nair@example.test",
+      "phone": "+91-9000000017",
+      "address": "42 Coconut Grove, Kochi",
+      "initials": "LN",
+      "bio": "Priya's mother.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Homemaker",
+      "joinedAt": "2020-01-01"
+    },
+    {
+      "id": 18,
+      "name": "Kavya Nair",
+      "gender": "Female",
+      "dateOfBirth": "1980-12-20",
+      "email": "kavya.nair@example.test",
+      "phone": "+91-9000000018",
+      "address": "42 Coconut Grove, Kochi",
+      "initials": "KN",
+      "bio": "Priya's younger sister.",
+      "status": "Active",
+      "deathDate": null,
+      "privacy": "Family",
+      "occupation": "Teacher",
+      "joinedAt": "2020-01-01"
+    }
+  ],
+  "families": [
+    {
+      "familyId": "rao-family",
+      "familyName": "Rao Family",
+      "description": "The family of Raghav and Kamala Rao and their descendants.",
+      "rootMemberIds": [1, 2],
+      "memberIds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "parentFamilyId": null,
+      "dropdownOrder": 1,
+      "branches": [
+        {
+          "branchId": "rao-root",
+          "name": "Grandparents",
+          "parentBranchId": null,
+          "rootMemberIds": [1, 2],
+          "color": "#8064A2"
+        },
+        {
+          "branchId": "ananya-branch",
+          "name": "Ananya's branch",
+          "parentBranchId": "rao-root",
+          "rootMemberIds": [3],
+          "color": "#2878B5"
+        },
+        {
+          "branchId": "dev-branch",
+          "name": "Dev's branch",
+          "parentBranchId": "rao-root",
+          "rootMemberIds": [7],
+          "color": "#24845A"
+        },
+        {
+          "branchId": "sanjay-branch",
+          "name": "Sanjay's branch",
+          "parentBranchId": "rao-root",
+          "rootMemberIds": [11],
+          "color": "#C17A22"
+        }
+      ]
+    },
+    {
+      "familyId": "iyer-family",
+      "familyName": "Iyer Family",
+      "description": "Ananya's married family with her late husband and two sons.",
+      "rootMemberIds": [3, 4],
+      "memberIds": [3, 4, 5, 6],
+      "parentFamilyId": "rao-family",
+      "dropdownOrder": 2,
+      "branches": [
+        {
+          "branchId": "iyer-branch",
+          "name": "Ananya's married branch",
+          "parentBranchId": null,
+          "rootMemberIds": [3, 4],
+          "color": "#2878B5"
+        }
+      ]
+    },
+    {
+      "familyId": "nair-family",
+      "familyName": "Nair Family",
+      "description": "Priya's birth family, including her parents and sister.",
+      "rootMemberIds": [16, 17],
+      "memberIds": [8, 16, 17, 18],
+      "parentFamilyId": null,
+      "dropdownOrder": 3,
+      "branches": [
+        {
+          "branchId": "nair-root",
+          "name": "Nair family",
+          "parentBranchId": null,
+          "rootMemberIds": [16, 17],
+          "color": "#168B83"
+        }
+      ]
+    }
+  ],
+  "familyMemberships": [
+    {
+      "familyId": "rao-family",
+      "memberId": 1,
+      "branchId": "rao-root",
+      "membershipType": "BirthFamily"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 2,
+      "branchId": "rao-root",
+      "membershipType": "BirthFamily"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 3,
+      "branchId": "ananya-branch",
+      "membershipType": "BirthFamily"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 4,
+      "branchId": "ananya-branch",
+      "membershipType": "MarriedIn"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 5,
+      "branchId": "ananya-branch",
+      "membershipType": "Descendant"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 6,
+      "branchId": "ananya-branch",
+      "membershipType": "Descendant"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 7,
+      "branchId": "dev-branch",
+      "membershipType": "BirthFamily"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 8,
+      "branchId": "dev-branch",
+      "membershipType": "MarriedIn"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 9,
+      "branchId": "dev-branch",
+      "membershipType": "Descendant"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 10,
+      "branchId": "dev-branch",
+      "membershipType": "Descendant"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 11,
+      "branchId": "sanjay-branch",
+      "membershipType": "BirthFamily"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 12,
+      "branchId": "sanjay-branch",
+      "membershipType": "FormerSpouse"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 13,
+      "branchId": "sanjay-branch",
+      "membershipType": "Descendant"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 14,
+      "branchId": "sanjay-branch",
+      "membershipType": "MarriedIn"
+    },
+    {
+      "familyId": "rao-family",
+      "memberId": 15,
+      "branchId": "sanjay-branch",
+      "membershipType": "Descendant"
+    },
+    {
+      "familyId": "iyer-family",
+      "memberId": 3,
+      "branchId": "iyer-branch",
+      "membershipType": "MarriedIn"
+    },
+    {
+      "familyId": "iyer-family",
+      "memberId": 4,
+      "branchId": "iyer-branch",
+      "membershipType": "DeceasedSpouse"
+    },
+    {
+      "familyId": "iyer-family",
+      "memberId": 5,
+      "branchId": "iyer-branch",
+      "membershipType": "Descendant"
+    },
+    {
+      "familyId": "iyer-family",
+      "memberId": 6,
+      "branchId": "iyer-branch",
+      "membershipType": "Descendant"
+    },
+    {
+      "familyId": "nair-family",
+      "memberId": 16,
+      "branchId": "nair-root",
+      "membershipType": "BirthFamily"
+    },
+    {
+      "familyId": "nair-family",
+      "memberId": 17,
+      "branchId": "nair-root",
+      "membershipType": "BirthFamily"
+    },
+    {
+      "familyId": "nair-family",
+      "memberId": 8,
+      "branchId": "nair-root",
+      "membershipType": "BirthFamily"
+    },
+    {
+      "familyId": "nair-family",
+      "memberId": 18,
+      "branchId": "nair-root",
+      "membershipType": "BirthFamily"
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipId": "r1",
+      "type": "Marriage",
+      "memberIds": [1, 2],
+      "marriageDate": "1968-05-18",
+      "endDate": null,
+      "status": "Active"
+    },
+    {
+      "relationshipId": "r2",
+      "type": "ParentChild",
+      "parentIds": [1, 2],
+      "childId": 3
+    },
+    {
+      "relationshipId": "r3",
+      "type": "ParentChild",
+      "parentIds": [1, 2],
+      "childId": 7
+    },
+    {
+      "relationshipId": "r4",
+      "type": "ParentChild",
+      "parentIds": [1, 2],
+      "childId": 11
+    },
+    {
+      "relationshipId": "r5",
+      "type": "Marriage",
+      "memberIds": [3, 4],
+      "marriageDate": "1995-12-10",
+      "endDate": "2021-06-14",
+      "status": "Widowed",
+      "endReason": "Death"
+    },
+    {
+      "relationshipId": "r6",
+      "type": "ParentChild",
+      "parentIds": [3, 4],
+      "childId": 5
+    },
+    {
+      "relationshipId": "r7",
+      "type": "ParentChild",
+      "parentIds": [3, 4],
+      "childId": 6
+    },
+    {
+      "relationshipId": "r8",
+      "type": "Marriage",
+      "memberIds": [7, 8],
+      "marriageDate": "2001-02-14",
+      "endDate": null,
+      "status": "Active"
+    },
+    {
+      "relationshipId": "r9",
+      "type": "ParentChild",
+      "parentIds": [7, 8],
+      "childId": 9
+    },
+    {
+      "relationshipId": "r10",
+      "type": "ParentChild",
+      "parentIds": [7, 8],
+      "childId": 10
+    },
+    {
+      "relationshipId": "r11",
+      "type": "Marriage",
+      "memberIds": [11, 12],
+      "marriageDate": "2002-11-23",
+      "endDate": "2012-08-01",
+      "status": "Divorced",
+      "divorceDate": "2012-08-01"
+    },
+    {
+      "relationshipId": "r12",
+      "type": "ParentChild",
+      "parentIds": [11, 12],
+      "childId": 13
+    },
+    {
+      "relationshipId": "r13",
+      "type": "Marriage",
+      "memberIds": [11, 14],
+      "marriageDate": "2015-01-18",
+      "endDate": null,
+      "status": "Active"
+    },
+    {
+      "relationshipId": "r14",
+      "type": "ParentChild",
+      "parentIds": [11, 14],
+      "childId": 15
+    },
+    {
+      "relationshipId": "r15",
+      "type": "Marriage",
+      "memberIds": [16, 17],
+      "marriageDate": "1974-04-07",
+      "endDate": null,
+      "status": "Active"
+    },
+    {
+      "relationshipId": "r16",
+      "type": "ParentChild",
+      "parentIds": [16, 17],
+      "childId": 8
+    },
+    {
+      "relationshipId": "r17",
+      "type": "ParentChild",
+      "parentIds": [16, 17],
+      "childId": 18
+    }
+  ],
+  "familyPermissions": [
+    {
+      "familyId": "rao-family",
+      "userId": 7,
+      "role": "Owner",
+      "canView": true,
+      "canEdit": true,
+      "canManageMembers": true,
+      "canManagePermissions": true
+    },
+    {
+      "familyId": "iyer-family",
+      "userId": 7,
+      "role": "None",
+      "canView": false,
+      "canEdit": false,
+      "canManageMembers": false,
+      "canManagePermissions": false
+    },
+    {
+      "familyId": "nair-family",
+      "userId": 7,
+      "role": "None",
+      "canView": false,
+      "canEdit": false,
+      "canManageMembers": false,
+      "canManagePermissions": false
+    }
+  ],
+  "marriageStatusOptions": ["Active", "Divorced", "Widowed"],
+  "memberStatusOptions": ["Active", "Deceased", "Divorced"],
+  "permissionRoleOptions": ["Owner", "Admin", "Member", "Viewer", "None"]
+}

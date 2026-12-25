@@ -1,0 +1,80 @@
+﻿import 'reflect-metadata';
+import 'dotenv/config';
+
+import { NestFactory } from '@nestjs/core';
+import { FastifyAdapter } from '@nestjs/platform-fastify';
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import { AppModule } from './app.module';
+
+export function handleBootstrapError(error: unknown): void {
+  console.error('Application bootstrap failed:', error);
+  process.exitCode = 1;
+}
+
+export async function bootstrap(): Promise<void> {
+  const port = Number(process.env.PORT ?? 3000);
+
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error('Invalid PORT configuration.');
+  }
+
+  const allowedOrigins = (process.env.FRONTEND_ORIGIN ?? 'http://localhost:4200')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  const app = await NestFactory.create(
+    AppModule,
+    new FastifyAdapter(),
+  );
+
+  app.setGlobalPrefix('api');
+
+  app.useGlobalPipes(
+    new (require('@nestjs/common').ValidationPipe)({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  );
+
+  app.enableCors({
+    origin: (
+      origin: string | undefined,
+      callback: (error: Error | null, allow?: boolean) => void,
+    ) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error('Origin not allowed by CORS.'), false);
+    },
+  });
+
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('FamilyConnect API')
+    .setDescription('FamilyConnect backend API')
+    .setVersion('1.0')
+    .build();
+
+  const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup('api-docs', app, swaggerDocument);
+
+  await app.listen(port, '0.0.0.0');
+
+  console.log(`FamilyConnect API running on port ${port}`);
+  console.log(`Swagger documentation: http://localhost:${port}/api-docs`);
+}
+
+export function startApplication(
+  isMain: boolean,
+): Promise<void> | undefined {
+  if (!isMain) {
+    return undefined;
+  }
+
+  return bootstrap().catch(handleBootstrapError);
+}
+
+void startApplication(require.main === module);
