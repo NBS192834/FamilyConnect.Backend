@@ -1,7 +1,8 @@
 import 'reflect-metadata';
 
+import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { FastifyAdapter } from '@nestjs/platform-fastify';
+import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { environment } from './config/environment';
@@ -11,19 +12,15 @@ export function handleBootstrapError(error: unknown): void {
   process.exitCode = 1;
 }
 
-export async function bootstrap(): Promise<void> {
-  const port = Number(process.env.PORT ?? environment.port);
-
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error('Invalid PORT configuration.');
-  }
-
-  const allowedOrigins = (process.env.FRONTEND_ORIGIN ?? environment.frontendOrigin)
+export async function createApplication(): Promise<NestFastifyApplication> {
+  const allowedOrigins = (
+    process.env.FRONTEND_ORIGIN ?? environment.frontendOrigin
+  )
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean);
 
-  const app = await NestFactory.create(
+  const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
     new FastifyAdapter(),
   );
@@ -31,7 +28,7 @@ export async function bootstrap(): Promise<void> {
   app.setGlobalPrefix(environment.apiPrefix);
 
   app.useGlobalPipes(
-    new (require('@nestjs/common').ValidationPipe)({
+    new ValidationPipe({
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
@@ -50,7 +47,7 @@ export async function bootstrap(): Promise<void> {
 
       callback(new Error('Origin not allowed by CORS.'), false);
     },
-  });
+  } as any);
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('FamilyConnect API')
@@ -61,6 +58,17 @@ export async function bootstrap(): Promise<void> {
   const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api-docs', app, swaggerDocument);
 
+  return app;
+}
+
+export async function bootstrap(): Promise<void> {
+  const port = Number(process.env.PORT ?? environment.port);
+
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error('Invalid PORT configuration.');
+  }
+
+  const app = await createApplication();
   await app.listen(port, '0.0.0.0');
 
   console.log(`FamilyConnect API running on port ${port}`);
