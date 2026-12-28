@@ -1,3 +1,9 @@
 {
-    "framework":  "nestjs"
+    "framework":  "nestjs",
+    "rewrites":  [
+                     {
+                         "destination":  "/api",
+                         "source":  "/(.*)"
+                     }
+                 ]
 }
