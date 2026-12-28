@@ -1,0 +1,15 @@
+{
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": false,
+    "tsConfigPath": "tsconfig.build.production.json",
+    "assets": [
+      {
+        "include": "data/**/*",
+        "outDir": "dist/data"
+      }
+    ]
+  }
+}

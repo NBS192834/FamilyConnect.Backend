@@ -1,10 +1,10 @@
-﻿name: Backend CI
+name: Backend CI
 
 on:
   push:
     branches:
-      - master
       - version-0.1.0
+      - master
   pull_request:
     branches:
       - version-0.1.0
@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-test:
-    name: Build, Typecheck and Coverage
+  code-quality:
+    name: Code Quality
     runs-on: ubuntu-latest
 
     steps:
@@ -39,8 +39,47 @@ jobs:
       - name: TypeScript typecheck
         run: npm run typecheck
 
+  unit-tests:
+    name: Unit Tests and Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Run tests and enforce per-file coverage
         run: npm run test:coverage
 
+  production-build:
+    name: ${{ (github.ref == 'refs/heads/master' || github.base_ref == 'master') && 'Production Build' || 'Build' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Build production application
-        run: npm run build
+        if: github.ref == 'refs/heads/master' || github.base_ref == 'master'
+        run: npm run build:prod
+
+      - name: Build development application
+        if: github.ref != 'refs/heads/master' && github.base_ref != 'master'
+        run: npm run build:dev

@@ -1,10 +1,10 @@
-﻿import 'reflect-metadata';
-import 'dotenv/config';
+import 'reflect-metadata';
 
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter } from '@nestjs/platform-fastify';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import { environment } from './config/environment';
 
 export function handleBootstrapError(error: unknown): void {
   console.error('Application bootstrap failed:', error);
@@ -12,13 +12,13 @@ export function handleBootstrapError(error: unknown): void {
 }
 
 export async function bootstrap(): Promise<void> {
-  const port = Number(process.env.PORT ?? 3000);
+  const port = Number(process.env.PORT ?? environment.port);
 
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error('Invalid PORT configuration.');
   }
 
-  const allowedOrigins = (process.env.FRONTEND_ORIGIN ?? 'http://localhost:4200')
+  const allowedOrigins = (process.env.FRONTEND_ORIGIN ?? environment.frontendOrigin)
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean);
@@ -28,7 +28,7 @@ export async function bootstrap(): Promise<void> {
     new FastifyAdapter(),
   );
 
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix(environment.apiPrefix);
 
   app.useGlobalPipes(
     new (require('@nestjs/common').ValidationPipe)({
