@@ -3,8 +3,10 @@
     "version": 2,
     "framework": null,
     "outputDirectory": "dist",
-    "env": {
-        "NODE_OPTIONS": "--experimental-require-module"
+    "functions": {
+        "api/index.ts": {
+            "includeFiles": "node_modules/swagger-ui-dist/**"
+        }
     },
     "rewrites": [
         {
