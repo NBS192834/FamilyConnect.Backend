@@ -1,9 +1,11 @@
 {
-    "framework":  "nestjs",
-    "rewrites":  [
-                     {
-                         "destination":  "/api",
-                         "source":  "/(.*)"
-                     }
-                 ]
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "version": 2,
+    "framework": null,
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/api"
+        }
+    ]
 }

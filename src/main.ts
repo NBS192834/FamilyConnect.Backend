@@ -25,7 +25,7 @@ export async function createApplication(): Promise<NestFastifyApplication> {
     new FastifyAdapter(),
   );
 
-  app.setGlobalPrefix(environment.apiPrefix);
+  // app.setGlobalPrefix(environment.apiPrefix);
 
   app.useGlobalPipes(
     new ValidationPipe({
