@@ -3,6 +3,11 @@
     "version": 2,
     "framework": null,
     "outputDirectory": "dist",
+    "functions": {
+        "api/index.ts": {
+            "includeFiles": "node_modules/swagger-ui-dist/**"
+        }
+    },
     "rewrites": [
         {
             "source": "/(.*)",
