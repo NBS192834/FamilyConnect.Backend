@@ -1,4 +1,4 @@
-﻿import rawData from '../data/family-connect.json';
+﻿import rawData from '../assets/mockData/family-connect.json';
 import {
   FamilyData,
   FamilyMember,
