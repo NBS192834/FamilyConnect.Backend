@@ -13,7 +13,7 @@ import { HealthService } from '../service/health.service';
 @Controller('health')
 export class HealthController {
   constructor(
-    private readonly healthService: HealthService,
+    private readonly healthService: HealthService
   ) {}
 
   @Get()

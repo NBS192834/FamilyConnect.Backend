@@ -29,4 +29,21 @@ describe('HealthController', () => {
   it('returns HTTP status code 200', () => {
     expect(controller.getHealth().statusCode).toBe(200);
   });
+
+  it('loads the controller when Reflect.metadata is unavailable', () => {
+    const originalMetadata = Reflect.metadata;
+
+    try {
+      Reflect.metadata = undefined as unknown as typeof Reflect.metadata;
+
+      jest.isolateModules(() => {
+        const { HealthController: ControllerWithoutMetadata } =
+          require('./health.controller');
+
+        expect(ControllerWithoutMetadata).toBeDefined();
+      });
+    } finally {
+      Reflect.metadata = originalMetadata;
+    }
+  });
 });

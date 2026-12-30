@@ -1,4 +1,4 @@
-/** @type {import('jest').Config} */
+﻿/** @type {import('jest').Config} */
 module.exports = {
   rootDir: '.',
   testEnvironment: 'node',
@@ -8,7 +8,7 @@ module.exports = {
   transform: {
     '^.+\\.(t|j)s$': [
       'ts-jest',
-      { tsconfig: 'tsconfig.json' }
+      { tsconfig: 'tsconfig.spec.json' }
     ]
   },
 
