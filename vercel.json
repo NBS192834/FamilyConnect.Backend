@@ -8,6 +8,13 @@
             "includeFiles": "node_modules/swagger-ui-dist/**"
         }
     },
+    "redirects": [
+        {
+            "source": "/",
+            "destination": "/health",
+            "permanent": false
+        }
+    ],
     "rewrites": [
         {
             "source": "/(.*)",
