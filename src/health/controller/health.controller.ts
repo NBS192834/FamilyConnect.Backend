@@ -1,34 +1,32 @@
-import { Controller, Get, Inject } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Controller, Get } from '@nestjs/common';
+import {
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
+
+import { ApiSuccessResponseDto } from '../../common/dto/api-response.dto';
+import { ApiCommonResponses } from '../../common/swagger/api-common-responses.decorator';
 import { HealthService } from '../service/health.service';
 
+@ApiTags('Health')
+@Controller('health')
 export class HealthController {
-  private readonly healthService!: HealthService;
+  constructor(
+    private readonly healthService: HealthService,
+  ) {}
 
-  getHealth() {
+  @Get()
+  @ApiOperation({
+    summary: 'Check API health',
+    description: 'Returns the current application health status.',
+  })
+  @ApiOkResponse({
+    description: 'Application is running and healthy',
+    type: ApiSuccessResponseDto,
+  })
+  @ApiCommonResponses()
+  getHealth(): ApiSuccessResponseDto {
     return this.healthService.getHealth();
   }
 }
-
-const prototype = HealthController.prototype;
-const descriptor = Object.getOwnPropertyDescriptor(prototype, 'getHealth')!;
-
-// Preserve NestJS property dependency injection.
-Inject(HealthService)(prototype, 'healthService');
-
-// Preserve Swagger response and operation metadata.
-ApiResponse({
-  status: 200,
-  description: 'API is healthy',
-})(prototype, 'getHealth', descriptor);
-
-ApiOperation({
-  summary: 'Check API health',
-})(prototype, 'getHealth', descriptor);
-
-// Preserve the GET endpoint.
-Get()(prototype, 'getHealth', descriptor);
-
-// Preserve controller path and Swagger tag metadata.
-Controller('health')(HealthController);
-ApiTags('Health')(HealthController);

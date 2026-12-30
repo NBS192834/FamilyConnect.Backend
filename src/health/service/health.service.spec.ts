@@ -7,19 +7,25 @@ describe('HealthService', () => {
     service = new HealthService();
   });
 
-  it('should return a healthy API response', () => {
-    const response = service.getHealth();
-
-    expect(response.status).toBe('Healthy');
-    expect(response.service).toBe('FamilyConnect API');
-    expect(Number.isNaN(Date.parse(response.timestamp))).toBe(false);
+  it('should return the standard healthy API response', () => {
+    expect(service.getHealth()).toEqual({
+      status: 'OK',
+      statusCode: 200,
+      message: 'Application is running and healthy',
+    });
   });
 
-  it('should return a valid ISO timestamp', () => {
-    const response = service.getHealth();
+  it('should return status OK', () => {
+    expect(service.getHealth().status).toBe('OK');
+  });
 
-    expect(new Date(response.timestamp).toISOString()).toBe(
-      response.timestamp
+  it('should return HTTP status code 200', () => {
+    expect(service.getHealth().statusCode).toBe(200);
+  });
+
+  it('should return the expected health message', () => {
+    expect(service.getHealth().message).toBe(
+      'Application is running and healthy',
     );
   });
 });
