@@ -40,7 +40,8 @@ jobs:
         run: npm run typecheck
 
   unit-tests:
-    name: Unit Tests and Coverage
+    name: Unit Tests and Global Coverage
+    needs: code-quality
     runs-on: ubuntu-latest
 
     steps:
@@ -56,11 +57,33 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests and enforce per-file coverage
+      - name: Run tests and enforce global coverage
         run: npm run test:coverage
+
+  lint:
+    name: Lint
+    needs: unit-tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint when configured
+        run: npm run lint --if-present
 
   production-build:
     name: ${{ (github.ref == 'refs/heads/master' || github.base_ref == 'master') && 'Production Build' || 'Build' }}
+    needs: lint
     runs-on: ubuntu-latest
 
     steps:

@@ -9,7 +9,7 @@
                     "test:watch":  "jest --watch --coverage=false",
                     "typecheck":  "tsc --noEmit",
                     "check":  "npm run typecheck \u0026\u0026 npm run test:coverage",
-                    "test:coverage":  "node scripts/test-coverage-per-file.cjs",
+                    "test:coverage":  "jest --runInBand --coverage",
                     "build:dev":  "cross-env NODE_ENV=development nest build --config nest-cli.development.json",
                     "build:prod":  "cross-env NODE_ENV=production nest build --config nest-cli.production.json",
                     "start:dev":  "cross-env NODE_ENV=development nest start --watch --config nest-cli.development.json",
