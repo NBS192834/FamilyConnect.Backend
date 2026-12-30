@@ -3,12 +3,14 @@ name: Backend CI
 on:
   push:
     branches:
-      - version-0.1.0
       - master
+      - version-0.1.0
+      - feature/**
   pull_request:
     branches:
-      - version-0.1.0
       - master
+      - version-0.1.0
+      - feature/**
   workflow_dispatch:
 
 permissions:
