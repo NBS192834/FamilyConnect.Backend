@@ -1,4 +1,5 @@
-﻿import rawData from '../assets/mockData/family-connect.json';
+import { Injectable } from '@nestjs/common';
+import rawData from '../assets/mockData/family-connect.json';
 import {
   FamilyData,
   FamilyMember,
@@ -14,6 +15,7 @@ interface IndexedParentChildRelationship {
   childId: number;
 }
 
+@Injectable()
 export class FamilyDataService {
   private readonly raw: RawFamilyData = rawData as RawFamilyData;
   private readonly data: FamilyData;
@@ -25,6 +27,12 @@ export class FamilyDataService {
   getFamilyData(): FamilyData {
     return this.data;
   }
+
+  getRawFamilyData(): RawFamilyData {
+    return this.raw;
+  }
+
+
 
   getMembers(): FamilyMember[] {
     return this.data.members;
