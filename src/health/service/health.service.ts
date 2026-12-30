@@ -1,12 +1,14 @@
-﻿import { Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
+
+import { ApiSuccessResponseDto } from '../../common/dto/api-response.dto';
 
 @Injectable()
 export class HealthService {
-  getHealth() {
+  getHealth(): ApiSuccessResponseDto {
     return {
-      status: 'Healthy',
-      service: 'FamilyConnect API',
-      timestamp: new Date().toISOString()
+      status: 'OK',
+      statusCode: 200,
+      message: 'Application is running and healthy',
     };
   }
 }

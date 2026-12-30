@@ -1,18 +1,22 @@
-import "reflect-metadata";
+import 'reflect-metadata';
 
-import { ValidationPipe } from "@nestjs/common";
-import { NestFactory } from "@nestjs/core";
+import { ValidationPipe } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
 import {
   FastifyAdapter,
   NestFastifyApplication,
-} from "@nestjs/platform-fastify";
-import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
+} from '@nestjs/platform-fastify';
+import {
+  DocumentBuilder,
+  SwaggerModule,
+} from '@nestjs/swagger';
 
-import { AppModule } from "./app.module";
-import { environment } from "./config/environment";
+import { AppModule } from './app.module';
+import { environment } from './config/environment';
+import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 export function handleBootstrapError(error: unknown): void {
-  console.error("Application bootstrap failed:", error);
+  console.error('Application bootstrap failed:', error);
   process.exitCode = 1;
 }
 
@@ -30,8 +34,12 @@ export async function createApplication(): Promise<NestFastifyApplication> {
     }),
   );
 
-  // Enable CORS only when a frontend origin is configured.
-  const configuredOrigins = process.env.FRONTEND_ORIGIN?.split(",")
+  // Apply a consistent error response across the application.
+  app.useGlobalFilters(new HttpExceptionFilter());
+
+  // CORS is optional. No Angular frontend URL is required at this stage.
+  const configuredOrigins = process.env.FRONTEND_ORIGIN
+    ?.split(',')
     .map((origin) => origin.trim())
     .filter(Boolean);
 
@@ -42,14 +50,21 @@ export async function createApplication(): Promise<NestFastifyApplication> {
   }
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle("FamilyConnect API")
-    .setDescription("FamilyConnect backend API")
-    .setVersion("1.0")
+    .setTitle('FamilyConnect API')
+    .setDescription('FamilyConnect backend API')
+    .setVersion('1.0')
     .build();
 
-  const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);
+  const swaggerDocument = SwaggerModule.createDocument(
+    app,
+    swaggerConfig,
+  );
 
-  SwaggerModule.setup("api-docs", app, swaggerDocument);
+  SwaggerModule.setup(
+    'api-docs',
+    app,
+    swaggerDocument,
+  );
 
   return app;
 }
@@ -57,19 +72,27 @@ export async function createApplication(): Promise<NestFastifyApplication> {
 export async function bootstrap(): Promise<void> {
   const port = Number(process.env.PORT ?? environment.port);
 
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error("Invalid PORT configuration.");
+  if (
+    !Number.isInteger(port) ||
+    port < 1 ||
+    port > 65535
+  ) {
+    throw new Error('Invalid PORT configuration.');
   }
 
   const app = await createApplication();
 
-  await app.listen(port, "0.0.0.0");
+  await app.listen(port, '0.0.0.0');
 
   console.log(`FamilyConnect API running on port ${port}`);
-  console.log(`Swagger documentation: http://localhost:${port}/api-docs`);
+  console.log(
+    `Swagger documentation: http://localhost:${port}/api-docs`,
+  );
 }
 
-export function startApplication(isMain: boolean): Promise<void> | undefined {
+export function startApplication(
+  isMain: boolean,
+): Promise<void> | undefined {
   if (!isMain) {
     return undefined;
   }

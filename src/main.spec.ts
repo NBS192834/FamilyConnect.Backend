@@ -1,7 +1,8 @@
-import { ValidationPipe } from '@nestjs/common';
+﻿import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter } from '@nestjs/platform-fastify';
 import { SwaggerModule } from '@nestjs/swagger';
+import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { bootstrap, handleBootstrapError, startApplication } from './main';
 
 jest.mock('@nestjs/core', () => {
@@ -21,8 +22,8 @@ describe('Application bootstrap', () => {
   const originalFrontendOrigin = process.env.FRONTEND_ORIGIN;
 
   const app = {
-    setGlobalPrefix: jest.fn(),
     useGlobalPipes: jest.fn(),
+    useGlobalFilters: jest.fn(),
     enableCors: jest.fn(),
     listen: jest.fn().mockResolvedValue(undefined),
   };
@@ -68,8 +69,6 @@ describe('Application bootstrap', () => {
       expect.any(FastifyAdapter),
     );
 
-    expect(app.setGlobalPrefix).toHaveBeenCalledWith('api');
-
     expect(app.useGlobalPipes).toHaveBeenCalledTimes(1);
 
     const validationPipe = app.useGlobalPipes.mock.calls[0][0];
@@ -83,11 +82,14 @@ describe('Application bootstrap', () => {
     );
     expect(validationPipe).toHaveProperty('isTransformEnabled', true);
 
-    expect(app.enableCors).toHaveBeenCalledWith(
-      expect.objectContaining({
-        origin: expect.any(Function),
-      }),
+    expect(app.useGlobalFilters).toHaveBeenCalledTimes(1);
+    expect(app.useGlobalFilters).toHaveBeenCalledWith(
+      expect.any(HttpExceptionFilter),
     );
+
+    expect(app.enableCors).toHaveBeenCalledWith({
+      origin: ['http://localhost:4200'],
+    });
 
     expect(SwaggerModule.createDocument).toHaveBeenCalled();
     expect(SwaggerModule.setup).toHaveBeenCalledWith(
@@ -99,54 +101,27 @@ describe('Application bootstrap', () => {
     expect(app.listen).toHaveBeenCalledWith(3000, '0.0.0.0');
   });
 
-  it('should allow the configured frontend origin', async () => {
-    await bootstrap();
-
-    const corsOptions = app.enableCors.mock.calls[0][0];
-    const callback = jest.fn();
-
-    corsOptions.origin('http://localhost:4200', callback);
-
-    expect(callback).toHaveBeenCalledWith(null, true);
-  });
-
-  it('should reject an unconfigured frontend origin', async () => {
-    await bootstrap();
-
-    const corsOptions = app.enableCors.mock.calls[0][0];
-    const callback = jest.fn();
-
-    corsOptions.origin('http://untrusted.example', callback);
-
-    expect(callback).toHaveBeenCalledWith(expect.any(Error), false);
-    expect(callback.mock.calls[0][0].message).toBe(
-      'Origin not allowed by CORS.',
-    );
-  });
-
-  it('should allow requests without an origin', async () => {
-    await bootstrap();
-
-    const corsOptions = app.enableCors.mock.calls[0][0];
-    const callback = jest.fn();
-
-    corsOptions.origin(undefined, callback);
-
-    expect(callback).toHaveBeenCalledWith(null, true);
-  });
-
   it('should support multiple configured frontend origins', async () => {
     process.env.FRONTEND_ORIGIN =
       'http://localhost:4200, https://family.example.com';
 
     await bootstrap();
 
-    const corsOptions = app.enableCors.mock.calls[0][0];
-    const callback = jest.fn();
+    expect(app.enableCors).toHaveBeenCalledWith({
+      origin: [
+        'http://localhost:4200',
+        'https://family.example.com',
+      ],
+    });
+  });
 
-    corsOptions.origin('https://family.example.com', callback);
+  it('should not require a frontend origin', async () => {
+    delete process.env.FRONTEND_ORIGIN;
 
-    expect(callback).toHaveBeenCalledWith(null, true);
+    await bootstrap();
+
+    expect(app.enableCors).not.toHaveBeenCalled();
+    expect(app.listen).toHaveBeenCalledWith(3000, '0.0.0.0');
   });
 
   it('should reject an invalid port before creating the application', async () => {
@@ -169,23 +144,15 @@ describe('Application bootstrap', () => {
     expect(NestFactory.create).not.toHaveBeenCalled();
   });
 
-  it('uses the default port and frontend origin when environment values are absent', async () => {
+  it('should use the default port when PORT is absent', async () => {
     delete process.env.PORT;
-    delete process.env.FRONTEND_ORIGIN;
 
     await bootstrap();
 
     expect(app.listen).toHaveBeenCalledWith(3000, '0.0.0.0');
-
-    const corsOptions = app.enableCors.mock.calls[0][0];
-    const callback = jest.fn();
-
-    corsOptions.origin('http://localhost:4200', callback);
-
-    expect(callback).toHaveBeenCalledWith(null, true);
   });
 
-  it('handles bootstrap errors and sets the process exit code', () => {
+  it('should handle bootstrap errors and set the process exit code', () => {
     const originalExitCode = process.exitCode;
     const error = new Error('Test bootstrap failure');
     const consoleError = jest.spyOn(console, 'error').mockImplementation();
@@ -195,7 +162,7 @@ describe('Application bootstrap', () => {
 
       expect(consoleError).toHaveBeenCalledWith(
         'Application bootstrap failed:',
-        error
+        error,
       );
       expect(process.exitCode).toBe(1);
     } finally {
@@ -204,9 +171,12 @@ describe('Application bootstrap', () => {
     }
   });
 
-  it('exercises the actual application entry point', async () => {
+  it('should not start the application when it is not the main module', () => {
     expect(startApplication(false)).toBeUndefined();
+    expect(NestFactory.create).not.toHaveBeenCalled();
+  });
 
+  it('should start the application through the actual entry point', async () => {
     await expect(startApplication(true)).resolves.toBeUndefined();
 
     expect(NestFactory.create).toHaveBeenCalled();
