@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.build.json",
   "compilerOptions": {
-    "sourceMap": true
+    "sourceMap": true,
+    "outDir": "./dist/dev"
   }
 }

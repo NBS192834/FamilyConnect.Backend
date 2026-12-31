@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - master
+      - preview
       - version-0.1.0
       - feature/**
   pull_request:
     branches:
+      - preview
       - master
   workflow_dispatch:
 
@@ -30,7 +32,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -51,7 +53,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -72,7 +74,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -81,8 +83,8 @@ jobs:
       - name: Run lint when configured
         run: npm run lint --if-present
 
-  production-build:
-    name: ${{ (github.ref == 'refs/heads/master' || github.base_ref == 'master') && 'Production Build' || 'Build' }}
+  application-build:
+    name: Branch-specific application build
     needs: lint
     runs-on: ubuntu-latest
 
@@ -93,16 +95,27 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build production application
-        if: github.ref == 'refs/heads/master' || github.base_ref == 'master'
-        run: npm run build:prod
+      - name: Build application for target branch
+        shell: bash
+        run: |
+          BRANCH="${GITHUB_BASE_REF:-$GITHUB_REF_NAME}"
 
-      - name: Build development application
-        if: github.ref != 'refs/heads/master' && github.base_ref != 'master'
-        run: npm run build:dev
+          echo "Building target branch: $BRANCH"
+
+          case "$BRANCH" in
+            master)
+              npm run build:prod
+              ;;
+            preview)
+              npm run build:staging
+              ;;
+            *)
+              npm run build:dev
+              ;;
+          esac
