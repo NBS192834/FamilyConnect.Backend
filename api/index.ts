@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module';
+import { createApplication } from '../src/main';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 
@@ -69,8 +70,7 @@ function logRuntimeDiagnostics(): void {
 async function getApplication(): Promise<NestFastifyApplication> {
   if (!application) {
     application = (async () => {
-      // Import NestJS only after runtime diagnostics have been recorded.
-      const { createApplication } = await import('../src/main');
+
 
       const app = await createApplication();
       await app.init();
