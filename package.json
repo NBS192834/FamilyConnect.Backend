@@ -1,6 +1,9 @@
 {
     "name":  "family-connect-backend",
     "version":  "1.0.0",
+    "engines": {
+        "node": "24.x"
+    },
     "scripts":  {
                     "dev":  "npm run start:dev",
                     "build":  "npm run build:prod",
