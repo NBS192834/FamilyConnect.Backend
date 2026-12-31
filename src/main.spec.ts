@@ -1,4 +1,4 @@
-﻿import { ValidationPipe } from '@nestjs/common';
+import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter } from '@nestjs/platform-fastify';
 import { SwaggerModule } from '@nestjs/swagger';
@@ -32,7 +32,7 @@ describe('Application bootstrap', () => {
     jest.clearAllMocks();
 
     process.env.PORT = '3000';
-    process.env.FRONTEND_ORIGIN = 'http://localhost:4200';
+    delete process.env.FRONTEND_ORIGIN;
 
     (NestFactory.create as jest.Mock).mockResolvedValue(app);
 
@@ -87,9 +87,45 @@ describe('Application bootstrap', () => {
       expect.any(HttpExceptionFilter),
     );
 
-    expect(app.enableCors).toHaveBeenCalledWith({
-      origin: ['http://localhost:4200'],
-    });
+    expect(app.enableCors).toHaveBeenCalledTimes(1);
+
+    const corsOrigins = app.enableCors.mock.calls[0][0]
+      .origin as Array<string | RegExp>;
+
+    expect(corsOrigins.slice(0, 2)).toEqual([
+      'http://localhost:4200',
+      'http://127.0.0.1:4200',
+    ]);
+
+    expect(corsOrigins).toHaveLength(3);
+
+    const vercelOriginPattern = corsOrigins.find(
+      (origin) => origin instanceof RegExp,
+    );
+
+    expect(vercelOriginPattern).toBeInstanceOf(RegExp);
+
+    expect(
+      vercelOriginPattern?.test(
+        'https://nbs-family-connect-frontend.vercel.app',
+      ),
+    ).toBe(true);
+
+    expect(
+      vercelOriginPattern?.test(
+        'https://nbs-family-connect-frontend-git-feature-branch-user.vercel.app',
+      ),
+    ).toBe(true);
+
+    expect(
+      vercelOriginPattern?.test('https://another-project.vercel.app'),
+    ).toBe(false);
+
+    expect(
+      vercelOriginPattern?.test(
+        'http://nbs-family-connect-frontend.vercel.app',
+      ),
+    ).toBe(false);
 
     expect(SwaggerModule.createDocument).toHaveBeenCalled();
     expect(SwaggerModule.setup).toHaveBeenCalledWith(
@@ -107,12 +143,20 @@ describe('Application bootstrap', () => {
 
     await bootstrap();
 
-    expect(app.enableCors).toHaveBeenCalledWith({
-      origin: [
-        'http://localhost:4200',
-        'https://family.example.com',
-      ],
-    });
+    const corsOrigins = app.enableCors.mock.calls[0][0]
+      .origin as Array<string | RegExp>;
+
+    expect(corsOrigins.slice(0, 2)).toEqual([
+      'http://localhost:4200',
+      'http://127.0.0.1:4200',
+    ]);
+
+    expect(corsOrigins[2]).toBeInstanceOf(RegExp);
+
+    expect(corsOrigins.slice(3)).toEqual([
+      'http://localhost:4200',
+      'https://family.example.com',
+    ]);
   });
 
   it('should not require a frontend origin', async () => {
@@ -120,7 +164,15 @@ describe('Application bootstrap', () => {
 
     await bootstrap();
 
-    expect(app.enableCors).not.toHaveBeenCalled();
+    expect(app.enableCors).toHaveBeenCalledTimes(1);
+
+    const corsOrigins = app.enableCors.mock.calls[0][0]
+      .origin as Array<string | RegExp>;
+
+    expect(corsOrigins).toHaveLength(3);
+    expect(corsOrigins[0]).toBe('http://localhost:4200');
+    expect(corsOrigins[1]).toBe('http://127.0.0.1:4200');
+    expect(corsOrigins[2]).toBeInstanceOf(RegExp);
     expect(app.listen).toHaveBeenCalledWith(3000, '0.0.0.0');
   });
 
