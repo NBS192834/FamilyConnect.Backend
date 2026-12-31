@@ -4,13 +4,6 @@
   "compilerOptions": {
     "deleteOutDir": true,
     "webpack": false,
-    "tsConfigPath": "tsconfig.build.development.json",
-    "assets": [
-      {
-        "include": "data/**/*",
-        "outDir": "dist/data"
-      }
-    ],
-    "watchAssets": true
+    "tsConfigPath": "tsconfig.build.development.json"
   }
 }
