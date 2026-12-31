@@ -1,22 +1,25 @@
 {
     "name":  "family-connect-backend",
     "version":  "1.0.0",
-    "engines": {
-        "node": "24.x"
-    },
+    "engines":  {
+                    "node":  "24.x"
+                },
     "scripts":  {
                     "dev":  "npm run start:dev",
-                    "build":  "npm run build:prod",
-                    "start":  "npm run start:prod",
                     "test":  "jest --runInBand --coverage=false",
                     "test:watch":  "jest --watch --coverage=false",
                     "typecheck":  "tsc --noEmit",
                     "check":  "npm run typecheck \u0026\u0026 npm run test:coverage",
                     "test:coverage":  "jest --runInBand --coverage",
+                    "build":  "npm run build:prod",
                     "build:dev":  "cross-env NODE_ENV=development nest build --config nest-cli.development.json",
+                    "build:staging":  "cross-env NODE_ENV=staging nest build --config nest-cli.preview.json",
                     "build:prod":  "cross-env NODE_ENV=production nest build --config nest-cli.production.json",
+                    "build:vercel":  "node scripts/build-vercel.cjs",
+                    "start":  "npm run start:prod",
                     "start:dev":  "cross-env NODE_ENV=development nest start --watch --config nest-cli.development.json",
-                    "start:prod":  "cross-env NODE_ENV=production node dist/main.js"
+                    "start:staging":  "cross-env NODE_ENV=staging node dist/staging/main.js",
+                    "start:prod":  "cross-env NODE_ENV=production node dist/prod/main.js"
                 },
     "keywords":  [
 
@@ -49,5 +52,5 @@
                         },
     "private":  true,
     "description":  "Node.js API backend for FamilyConnect",
-    "main":  "dist/main.js"
+    "main":  "dist/prod/main.js"
 }
