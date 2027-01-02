@@ -92,12 +92,10 @@ describe('Application bootstrap', () => {
     const corsOrigins = app.enableCors.mock.calls[0][0]
       .origin as Array<string | RegExp>;
 
-    expect(corsOrigins.slice(0, 2)).toEqual([
-      'http://localhost:4200',
-      'http://127.0.0.1:4200',
-    ]);
+    expect(corsOrigins[0]).toBe('http://localhost:4200');
+    expect(corsOrigins[1]).toBeInstanceOf(RegExp);
 
-    expect(corsOrigins).toHaveLength(3);
+    expect(corsOrigins).toHaveLength(2);
 
     const vercelOriginPattern = corsOrigins.find(
       (origin) => origin instanceof RegExp,
@@ -113,9 +111,38 @@ describe('Application bootstrap', () => {
 
     expect(
       vercelOriginPattern?.test(
-        'https://nbs-family-connect-frontend-git-feature-branch-user.vercel.app',
+        'https://preview-nbs-family-connect-frontend.vercel.app',
       ),
     ).toBe(true);
+
+    expect(
+      vercelOriginPattern?.test(
+        'https://preview-nbs-family-connect-frontend-git-preview-user.vercel.app',
+      ),
+    ).toBe(false);
+
+    expect(
+      vercelOriginPattern?.test(
+        'https://preview-another-project.vercel.app',
+      ),
+    ).toBe(false);
+    expect(
+      vercelOriginPattern?.test(
+        'https://nbs-another-project.vercel.app',
+      ),
+    ).toBe(false);
+
+    expect(
+      vercelOriginPattern?.test(
+        'https://preview-nbs-another-project.vercel.app',
+      ),
+    ).toBe(false);
+
+    expect(
+      vercelOriginPattern?.test(
+        'https://nbs-family-connect-frontend-git-feature-branch-user.vercel.app',
+      ),
+    ).toBe(false);
 
     expect(
       vercelOriginPattern?.test('https://another-project.vercel.app'),
@@ -137,26 +164,31 @@ describe('Application bootstrap', () => {
     expect(app.listen).toHaveBeenCalledWith(3000, '0.0.0.0');
   });
 
-  it('should support multiple configured frontend origins', async () => {
+  it('should ignore unapproved configured frontend origins', async () => {
+    const previousFrontendOrigin = process.env.FRONTEND_ORIGIN;
     process.env.FRONTEND_ORIGIN =
-      'http://localhost:4200, https://family.example.com';
+      'https://family.example.com,https://another.example.com';
 
-    await bootstrap();
+    try {
+      await bootstrap();
 
-    const corsOrigins = app.enableCors.mock.calls[0][0]
-      .origin as Array<string | RegExp>;
+      const corsOrigins = app.enableCors.mock.calls[0][0]
+        .origin as Array<string | RegExp>;
 
-    expect(corsOrigins.slice(0, 2)).toEqual([
-      'http://localhost:4200',
-      'http://127.0.0.1:4200',
-    ]);
+      expect(corsOrigins).toHaveLength(2);
+      expect(corsOrigins[0]).toBe('http://localhost:4200');
+      expect(corsOrigins[1]).toBeInstanceOf(RegExp);
 
-    expect(corsOrigins[2]).toBeInstanceOf(RegExp);
-
-    expect(corsOrigins.slice(3)).toEqual([
-      'http://localhost:4200',
-      'https://family.example.com',
-    ]);
+      const pattern = corsOrigins[1] as RegExp;
+      expect(pattern.test('https://family.example.com')).toBe(false);
+      expect(pattern.test('https://another.example.com')).toBe(false);
+    } finally {
+      if (previousFrontendOrigin === undefined) {
+        delete process.env.FRONTEND_ORIGIN;
+      } else {
+        process.env.FRONTEND_ORIGIN = previousFrontendOrigin;
+      }
+    }
   });
 
   it('should not require a frontend origin', async () => {
@@ -164,16 +196,12 @@ describe('Application bootstrap', () => {
 
     await bootstrap();
 
-    expect(app.enableCors).toHaveBeenCalledTimes(1);
-
     const corsOrigins = app.enableCors.mock.calls[0][0]
       .origin as Array<string | RegExp>;
 
-    expect(corsOrigins).toHaveLength(3);
+    expect(corsOrigins).toHaveLength(2);
     expect(corsOrigins[0]).toBe('http://localhost:4200');
-    expect(corsOrigins[1]).toBe('http://127.0.0.1:4200');
-    expect(corsOrigins[2]).toBeInstanceOf(RegExp);
-    expect(app.listen).toHaveBeenCalledWith(3000, '0.0.0.0');
+    expect(corsOrigins[1]).toBeInstanceOf(RegExp);
   });
 
   it('should reject an invalid port before creating the application', async () => {
