@@ -37,18 +37,12 @@ export async function createApplication(): Promise<NestFastifyApplication> {
   // Apply a consistent error response across the application.
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  // Allow the local Angular development server and the FamilyConnect
-  // frontend project deployed on Vercel, including its preview deployments.
-  const configuredOrigins = process.env.FRONTEND_ORIGIN
-    ?.split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean);
+  // Allow the local Angular development server and the two
+  // explicitly approved FamilyConnect Vercel domains.
 
   const allowedOrigins: (string | RegExp)[] = [
     'http://localhost:4200',
-    'http://127.0.0.1:4200',
-    /^https:\/\/nbs-[a-z0-9-]+\.vercel\.app$/i,
-    ...(configuredOrigins ?? []),
+    /^https:\/\/(?:preview-nbs-family-connect-frontend|nbs-family-connect-frontend)\.vercel\.app$/i,
   ];
 
   app.enableCors({
